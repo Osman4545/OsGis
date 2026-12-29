@@ -7,7 +7,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "engine": "pyinstaller --noconfirm --onedir --name engine --distpath dist-engine --collect-all pyogrio --collect-all pyproj --collect-all shapely --collect-all rasterio engine/engine.py",
+    "engine": "pyinstaller --noconfirm --onedir --name engine --distpath dist-engine --collect-all numpy --collect-all scipy --collect-all geopandas --collect-all pyogrio --collect-all pyproj --collect-all shapely --collect-all rasterio engine/engine.py",
     "dist": "npm run engine && electron-builder --win"
   },
   "dependencies": { "ol": "10.4.0" },
