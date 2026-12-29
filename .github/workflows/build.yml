@@ -1,0 +1,46 @@
+
+name: Windows EXE
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    env:
+      PYTHONUTF8: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r engine/requirements.txt
+
+      - run: python engine/test_engine.py
+
+      - run: npm install
+
+      - run: npm run engine
+
+      - name: Paketlenen motoru dene
+        shell: bash
+        run: |
+          echo '{"id":1,"cmd":"centroid","args":{"geojson":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[32.8,39.9]}}]}}}' | dist-engine/engine/engine.exe | tee out.txt
+          grep '"ok": true' out.txt
+
+      - run: npx electron-builder --win --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OsGis-Windows
+          path: dist/*.exe
+          if-no-files-found: error
