@@ -1,0 +1,24 @@
+{
+  "name": "osgis-desktop",
+  "productName": "OsGis Desktop",
+  "version": "0.1.0",
+  "description": "OsGis Desktop CBS",
+  "author": "OsGis",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "engine": "pyinstaller --noconfirm --onedir --name engine --distpath dist-engine --collect-all pyogrio --collect-all pyproj --collect-all shapely --collect-all rasterio engine/engine.py",
+    "dist": "npm run engine && electron-builder --win"
+  },
+  "dependencies": { "ol": "10.4.0" },
+  "devDependencies": { "electron": "33.4.11", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "tr.osgis.desktop",
+    "files": ["main.js", "preload.js", "renderer/**", "node_modules/ol/**"],
+    "extraResources": [{ "from": "dist-engine/engine", "to": "engine" }],
+    "fileAssociations": [{ "ext": "osgis", "name": "OsGis Projesi" }],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "artifactName": "OsGis-Setup.exe", "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true },
+    "portable": { "artifactName": "OsGis-Portable.exe" }
+  }
+}

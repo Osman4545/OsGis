@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com">
+<title>OsGis Desktop</title>
+<link rel="stylesheet" href="../node_modules/ol/ol.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <b>OsGis Desktop</b>
+  <button id="add">Veri ekle</button><button id="open">Proje aç</button><button id="save">Kaydet</button><button id="saveAs">Farklı kaydet</button><button id="table">Öznitelik tablosu</button><button id="layout">Harita tasarımı</button><button id="png">PNG çıktısı</button>
+  <select id="base"><option value="topo">Esri Topoğrafik</option><option value="img">Esri Uydu</option><option value="osm">OpenStreetMap</option><option value="none">Altlık yok</option></select>
+</header>
+<aside><h2>Katmanlar</h2><ul id="layers"></ul><p id="empty">Dosya sürükleyin veya “Veri ekle”ye basın.</p></aside>
+<main id="map"></main>
+<section id="right">
+  <h2>Vektör analizi</h2>
+  <p>Girdi: seçili katman</p>
+  <label>Tampon mesafesi (m) <input id="dist" type="number" value="500"></label>
+  <button data-tool="buffer">Buffer</button><button data-tool="centroid">Centroid</button>
+  <button data-tool="convex_hull">Convex Hull</button><button data-tool="dissolve">Dissolve</button>
+  <button data-tool="explode">Parçalara ayır</button>
+  <h2>İki katmanlı analiz</h2>
+  <label>İkinci (alan) katmanı <select id="other"></select></label>
+  <button data-how="clip">Clip</button><button data-how="intersection">Intersection</button>
+  <button data-how="union">Union</button><button data-how="difference">Difference</button><br>
+  <button id="cancel">İşlemi iptal et</button>
+  <h2>Raster analizi</h2>
+  <label>Bant ifadesi <input id="expr" value="(b4-b3)/(b4+b3)"></label>
+  <button data-raster="band_math">Hesapla (NDVI vb.)</button><br>
+  <button data-raster="terrain" data-kind="slope">Eğim</button><button data-raster="terrain" data-kind="aspect">Bakı</button><button data-raster="terrain" data-kind="hillshade">Gölgelendirme</button>
+  <label>Sınıf <input id="classes" type="number" value="5"></label><button data-raster="kmeans">K-Means</button>
+  <h2>Öznitelikler</h2><table id="attrs"></table>
+</section>
+<footer><progress id="busy" hidden></progress><span id="coord"></span><div id="log"></div></footer>
+<dialog id="sheet"><select id="paper"><option>A4</option><option>A3</option><option>A2</option><option>A1</option><option>A0</option></select>
+<select id="orient"><option value="land">Yatay</option><option value="port">Dikey</option></select>
+<input id="title" placeholder="Başlık" value="Harita"> <input id="subtitle" placeholder="Alt başlık"> <input id="desc" placeholder="Açıklama">
+<button id="pdf">PDF kaydet</button> <button id="svg">SVG kaydet</button> <button id="sheetClose">Kapat</button><img id="preview" alt="Sayfa önizlemesi"></dialog>
+<dialog id="dlg"><input id="field" placeholder="Alan adı"> <input id="formula" placeholder="ör. alan / 10000"> <button id="calc">Hesapla</button> <button id="addField">Boş alan ekle</button> <button id="delField">Alanı sil</button><br><input id="filter" placeholder="Filtrele"> <button id="csv">CSV dışa aktar</button> <button id="close">Kapat</button><table id="grid"></table></dialog>
+<script src="../node_modules/ol/dist/ol.js"></script><script src="app.js"></script><script src="layout.js"></script>
+</body></html>
